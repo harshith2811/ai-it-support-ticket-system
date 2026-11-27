@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QA Test Bench — AI IT Support Triage &amp; RAG System</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🧪</div>
+        <div>
+          <h1>QA Scenario Test Bench &amp; API Trace Inspector</h1>
+          <p class="brand-sub">Seed sample Knowledge Base PDFs, run realistic test tickets, and inspect live JSON traces</p>
+        </div>
+      </div>
+      <div class="status-pills">
+        <span class="pill pill-muted" id="pill-backend">System: Checking...</span>
+        <span class="pill pill-muted" id="pill-ai">AI: Checking...</span>
+        <span class="pill pill-muted" id="pill-kb">KB: 0 docs</span>
+        <a class="pill pill-link" href="/employee">🎧 Employee Portal</a>
+        <a class="pill pill-link" href="/admin">🧑‍💻 IT Tech / Admin Console</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <div class="grid-2-uneven">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Automated Scenario Test Bench</h2>
+            <p class="muted">Seed troubleshooting PDFs, run realistic normal &amp; critical tickets, then jump to the Admin Console to review.</p>
+          </div>
+          <div class="btn-group">
+            <button id="btn-seed-kb" class="btn btn-secondary">1. Seed Sample PDFs</button>
+            <button id="btn-run-suite" class="btn btn-primary">2. Run Full Scenario Suite</button>
+          </div>
+        </div>
+
+        <div id="suite-progress" class="suite-progress hidden"></div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Scenario</th>
+                <th>Ticket ID</th>
+                <th>Category</th>
+                <th>Priority</th>
+                <th>KB Matches</th>
+                <th>Status</th>
+                <th>Latency</th>
+                <th>Review</th>
+              </tr>
+            </thead>
+            <tbody id="suite-results-body">
+              <tr>
+                <td colspan="8" class="empty-cell">Click <strong>1. Seed Sample PDFs</strong> and <strong>2. Run Full Scenario Suite</strong> or run an individual scenario below.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="section-subtitle">Sample Test Tickets</h3>
+        <div id="sample-cards-grid" class="sample-grid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Live API &amp; RAG Trace Inspector</h2>
+            <p class="muted">Inspect raw JSON payloads, classification reasoning, and ChromaDB retrieval scores.</p>
+          </div>
+          <button id="btn-clear-trace" class="btn btn-ghost btn-sm">Clear</button>
+        </div>
+        <div id="trace-meta" class="trace-meta muted">No API call traced yet. Run a scenario to view live JSON telemetry.</div>
+        <pre id="trace-output" class="code-box">{
+  "hint": "Click '1. Seed Sample PDFs' or 'Run Scenario' to view live FastAPI + RAG JSON telemetry."
+}</pre>
+      </div>
+    </div>
+  </main>
+
+  <script src="/static/shared.js"></script>
+  <script src="/static/testbench.js"></script>
+</body>
+</html>

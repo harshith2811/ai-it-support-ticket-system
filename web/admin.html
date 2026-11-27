@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IT Technician &amp; Admin Review Console</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🧑‍💻</div>
+        <div>
+          <h1>IT Technician &amp; Admin Review Console</h1>
+          <p class="brand-sub">Review employee issues, inspect RAG KB solutions, escalate critical outages, and approve replies</p>
+        </div>
+      </div>
+      <div class="status-pills">
+        <span class="pill pill-muted" id="pill-backend">System: Checking...</span>
+        <span class="pill pill-muted" id="pill-live">Live Sync: Connecting...</span>
+        <span class="pill pill-muted" id="pill-ai">AI: Checking...</span>
+        <span class="pill pill-muted" id="pill-kb">KB: 0 docs</span>
+        <a class="pill pill-link" href="/docs" target="_blank" rel="noopener">API Docs ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabbar" aria-label="Admin sections">
+    <div class="tabbar-inner">
+      <button class="tab-btn active" data-tab="review">🔍 Problem Review Queue <span class="tab-badge" id="badge-pending">0</span></button>
+      <button class="tab-btn" data-tab="kb">📚 Knowledge Base (PDF / RAG)</button>
+      <button class="tab-btn" data-tab="outbox">✉️ Sent Outbox &amp; Analytics</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <!-- ==================== ADMIN SUB-VIEW 1: PROBLEM REVIEW QUEUE ==================== -->
+    <section id="tab-review" class="tab-panel active">
+      <div class="kpi-row">
+        <div class="kpi-card"><span class="kpi-label">Total Tickets</span><strong id="kpi-total">0</strong></div>
+        <div class="kpi-card"><span class="kpi-label">Awaiting Tech Review</span><strong id="kpi-pending">0</strong></div>
+        <div class="kpi-card kpi-critical"><span class="kpi-label">🚨 Critical / Escalated</span><strong id="kpi-critical">0</strong></div>
+        <div class="kpi-card kpi-success"><span class="kpi-label">Resolved &amp; Sent</span><strong id="kpi-resolved">0</strong></div>
+        <div class="kpi-card"><span class="kpi-label">KB Chunks Indexed</span><strong id="kpi-chunks">0</strong></div>
+      </div>
+
+      <div id="critical-alert-banner" class="critical-banner hidden"></div>
+
+      <div class="card filter-card">
+        <div class="filter-row">
+          <select id="filter-category">
+            <option value="">All Categories</option>
+            <option value="Network Issues">Network Issues</option>
+            <option value="VPN Issues">VPN Issues</option>
+            <option value="Hardware Issues">Hardware Issues</option>
+            <option value="Software Issues">Software Issues</option>
+            <option value="Email Issues">Email Issues</option>
+            <option value="Account and Password Issues">Account and Password Issues</option>
+            <option value="Database Issues">Database Issues</option>
+            <option value="Other Issues">Other Issues</option>
+          </select>
+          <select id="filter-priority">
+            <option value="">All Priorities</option>
+            <option value="Critical">Critical</option>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+          </select>
+          <select id="filter-approval">
+            <option value="">All Review States</option>
+            <option value="Pending">Pending Review</option>
+            <option value="Approved">Approved</option>
+            <option value="Rejected">Rejected</option>
+          </select>
+          <label class="checkbox-inline">
+            <input type="checkbox" id="filter-critical-only" />
+            <span>Critical Only</span>
+          </label>
+          <input type="text" id="filter-search" placeholder="Search ID, problem, employee..." />
+          <button id="btn-refresh-admin" class="btn btn-secondary">Refresh Queue</button>
+        </div>
+      </div>
+
+      <div class="grid-admin">
+        <div class="card queue-panel">
+          <h3>Incoming Employee Problems</h3>
+          <div id="admin-ticket-list" class="stack-gap" style="margin-top:0.75rem;"></div>
+        </div>
+
+        <div class="card detail-panel" id="admin-detail-panel">
+          <div class="empty-state">Select a ticket from the queue on the left to review the employee's problem, inspect Knowledge Base matches, edit the reply, and approve or reject.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ADMIN SUB-VIEW 2: KNOWLEDGE BASE ==================== -->
+    <section id="tab-kb" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Upload &amp; Index Troubleshooting PDFs</h2>
+              <p class="muted">Upload IT runbooks and SOP PDFs to ChromaDB for AI-grounded response drafting.</p>
+            </div>
+          </div>
+
+          <div class="upload-box">
+            <input type="file" id="kb-file-input" accept=".pdf" multiple />
+            <div class="btn-group">
+              <button id="btn-upload-pdfs" class="btn btn-primary">Upload &amp; Index PDFs</button>
+              <button id="btn-kb-seed" class="btn btn-secondary">Load Sample PDFs</button>
+              <button id="btn-kb-reindex" class="btn btn-ghost">Re-index All</button>
+            </div>
+          </div>
+
+          <h3 class="section-subtitle">Indexed Documents</h3>
+          <div id="kb-docs-list" class="stack-gap"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Semantic Search Tester</h2>
+              <p class="muted">Query ChromaDB directly to verify what troubleshooting chunks are retrieved.</p>
+            </div>
+          </div>
+
+          <div class="search-bar">
+            <input type="text" id="kb-search-query" placeholder="e.g., VPN Error 619 MFA timeout or Outlook OST corrupted" />
+            <input type="number" id="kb-search-topk" min="1" max="10" value="4" style="width: 72px;" />
+            <button id="btn-kb-search" class="btn btn-primary">Search</button>
+          </div>
+
+          <div id="kb-search-results" class="stack-gap">
+            <div class="empty-state">Run a search query to preview retrieved chunks and relevance scores.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ADMIN SUB-VIEW 3: OUTBOX & ANALYTICS ==================== -->
+    <section id="tab-outbox" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Triage Distribution Analytics</h2>
+              <p class="muted">Breakdown of tickets by category, priority, and status.</p>
+            </div>
+            <button id="btn-refresh-outbox" class="btn btn-secondary btn-sm">Refresh</button>
+          </div>
+          <div id="analytics-bars" class="stack-gap"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Sent Email Outbox &amp; Escalation Alerts</h2>
+              <p class="muted">Replies are dispatched to employees ONLY after technician approval.</p>
+            </div>
+          </div>
+          <div id="outbox-list" class="stack-gap"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/shared.js"></script>
+  <script src="/static/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Employee IT Helpdesk — Raise &amp; Track Support Tickets</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🎧</div>
+        <div>
+          <h1>Employee IT Helpdesk Portal</h1>
+          <p class="brand-sub">Raise a technical support ticket and track resolution updates in real time</p>
+        </div>
+      </div>
+      <div class="status-pills">
+        <span class="pill pill-muted" id="pill-backend">System: Checking...</span>
+        <span class="pill pill-muted" id="pill-live">Live Sync: Connecting...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <div class="grid-2">
+      <!-- LEFT: EMPLOYEE RAISE TICKET FORM -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2>Raise a New Support Ticket</h2>
+            <p class="muted">Describe your IT issue below. Our triage system will categorize, prioritize, and route it to the right specialist.</p>
+          </div>
+        </div>
+
+        <form id="employee-ticket-form" class="form-stack">
+          <div class="grid-2-tight">
+            <label class="field">
+              <span>Your Full Name *</span>
+              <input type="text" id="emp-name" required minlength="2" placeholder="e.g., Priya Nair" />
+            </label>
+            <label class="field">
+              <span>Corporate Email *</span>
+              <input type="email" id="emp-email" required placeholder="e.g., priya.nair@company.com" />
+            </label>
+          </div>
+
+          <div class="grid-2-tight">
+            <label class="field">
+              <span>Department</span>
+              <select id="emp-dept">
+                <option value="Engineering">Engineering</option>
+                <option value="Finance">Finance</option>
+                <option value="Human Resources">Human Resources</option>
+                <option value="Operations">Operations</option>
+                <option value="Sales">Sales</option>
+                <option value="Product">Product</option>
+                <option value="Customer Success">Customer Success</option>
+                <option value="General">General</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Employee ID (Optional)</span>
+              <input type="text" id="emp-id" placeholder="e.g., EMP-1042" />
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Issue Subject *</span>
+            <input type="text" id="ticket-subject" required minlength="4" placeholder="Short summary, e.g., GlobalProtect VPN fails with Error 619" />
+          </label>
+
+          <label class="field">
+            <span>Detailed Issue Description *</span>
+            <textarea id="ticket-desc" required minlength="10" rows="6" placeholder="Include error codes, affected device or system, when it started, and how many colleagues are affected..."></textarea>
+          </label>
+
+          <button type="submit" id="btn-submit-ticket" class="btn btn-primary btn-full">
+            Submit Support Ticket
+          </button>
+        </form>
+
+        <div id="submit-confirmation" class="result-banner hidden"></div>
+      </section>
+
+      <!-- RIGHT: EMPLOYEE TICKET STATUS TRACKER -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2>Track Your Ticket Status</h2>
+            <p class="muted">Look up a ticket by Ticket ID or your corporate email address.</p>
+          </div>
+        </div>
+
+        <div class="search-bar">
+          <input type="text" id="track-query" placeholder="Enter Ticket ID (e.g., TKT-...) or your email..." />
+          <button id="btn-track-search" class="btn btn-secondary">Check Status</button>
+          <button id="btn-track-recent" class="btn btn-ghost">Recent</button>
+        </div>
+
+        <div id="track-results" class="stack-gap">
+          <div class="empty-state">
+            Submit a new ticket on the left, or enter your Ticket ID / Email above to view live status and approved technician replies.
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="/static/shared.js"></script>
+  <script src="/static/employee.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+[
+  {
+    "label": "VPN Error 619 & MFA Timeout (Normal - VPN)",
+    "employee_name": "Priya Nair",
+    "employee_email": "priya.nair@company.com",
+    "employee_department": "Engineering",
+    "employee_id": "EMP-1042",
+    "subject": "GlobalProtect VPN fails with Error 619 and MFA timeout",
+    "description": "Every time I try to connect to GlobalProtect VPN from my home Wi-Fi today, the MFA push notification never arrives in time and the client shows Error 619: connection could not be established. My regular internet browsing works fine."
+  },
+  {
+    "label": "AD Account Locked Out After Password Change (High - Account/Password)",
+    "employee_name": "Marcus Vance",
+    "employee_email": "marcus.vance@company.com",
+    "employee_department": "Finance",
+    "employee_id": "EMP-2018",
+    "subject": "Account keeps locking out every 20 minutes after password reset",
+    "description": "I changed my corporate Windows password this morning, and now my Active Directory account gets locked out repeatedly even though I am typing the correct new password. I still have corporate email configured on my iPhone. Urgent because I have month-end closing reports due today."
+  },
+  {
+    "label": "Outlook OST Corruption Error (Medium - Email)",
+    "employee_name": "Elena Rostova",
+    "employee_email": "elena.rostova@company.com",
+    "employee_department": "Human Resources",
+    "employee_id": "EMP-1589",
+    "subject": "Outlook desktop disconnected and OST file corrupted error",
+    "description": "My Outlook desktop client keeps showing 'Disconnected' at the bottom right and popped up an error saying the .ost file is corrupted and cannot open default email folders. Webmail works when I check in Chrome."
+  },
+  {
+    "label": "Dual Monitors No Signal on USB-C Dock (Medium - Hardware)",
+    "employee_name": "Daniel Kim",
+    "employee_email": "daniel.kim@company.com",
+    "employee_department": "Product",
+    "employee_id": "EMP-3091",
+    "subject": "External monitors show No Signal on Thunderbolt docking station",
+    "description": "When I plug my laptop into my desk USB-C docking station, the laptop charges slowly, but both external monitors display 'No Signal' and my wired keyboard is unresponsive."
+  },
+  {
+    "label": "CRITICAL: Production Billing Database Down (Critical - Database)",
+    "employee_name": "Arjun Mehta",
+    "employee_email": "arjun.mehta@company.com",
+    "employee_department": "Engineering",
+    "employee_id": "EMP-0412",
+    "subject": "CRITICAL: Production billing PostgreSQL database down - all checkout services failing",
+    "description": "Production PostgreSQL billing cluster became unreachable 5 minutes ago. All payment and checkout microservices are throwing FATAL: remaining connection slots are reserved / connection pool exhausted errors and transactions are failing across all regions."
+  },
+  {
+    "label": "CRITICAL: Headquarters Floor Network Outage (Critical - Network)",
+    "employee_name": "Sophia Alvarez",
+    "employee_email": "sophia.alvarez@company.com",
+    "employee_department": "Operations",
+    "employee_id": "EMP-0887",
+    "subject": "Entire 4th floor network and Corp-Secure Wi-Fi completely offline",
+    "description": "All 60+ employees on the 4th floor at headquarters just lost both wired Ethernet and Corp-Secure Wi-Fi simultaneously. Core closet switch link lights appear dark and nobody in the department can reach internal servers."
+  },
+  {
+    "label": "Out-of-KB Test: Legacy Plotter Dongle X99 (Tests No Hallucination)",
+    "employee_name": "Liam O'Connor",
+    "employee_email": "liam.oconnor@company.com",
+    "employee_department": "Operations",
+    "employee_id": "EMP-4420",
+    "subject": "Legacy CAD Plotter USB Dongle Error X99-PLOT on Linux",
+    "description": "Our specialized large-format CAD plotter connected via serial-to-USB dongle on an Ubuntu workstation displays vendor error code X99-PLOT during spool calibration."
+  }
+]
